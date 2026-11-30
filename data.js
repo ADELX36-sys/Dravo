@@ -29,6 +29,21 @@ window.STORE_DATA = {
  },
  "products": [
   {
+   "id": "p1796056626291",
+   "name": "تيشيرت بولو",
+   "category": "تيشيرتات",
+   "price": 500,
+   "discount": 0,
+   "images": [],
+   "desc": "تيشيرت بولو قطن 100%",
+   "soldOut": true,
+   "sizes": [
+    "M",
+    "L",
+    "XL)"
+   ]
+  },
+  {
    "id": "p1",
    "name": "تيشيرت أوفر سايز أسود",
    "category": "تيشيرتات",
