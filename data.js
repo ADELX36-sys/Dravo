@@ -86,7 +86,7 @@ window.STORE_DATA = {
    },
    {
     "name": "السويس",
-    "price": 100
+    "price": 110
    },
    {
     "name": "الشرقية",
