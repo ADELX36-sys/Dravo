@@ -39,6 +39,22 @@ window.STORE_DATA = {
    {
     "name": "الجيزة",
     "price": 75
+   },
+   {
+    "name": "الإسكندرية",
+    "price": 100
+   },
+   {
+    "name": "القليوبية",
+    "price": 100
+   },
+   {
+    "name": "البحيرة",
+    "price": 100
+   },
+   {
+    "name": "مطروح",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
