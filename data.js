@@ -38,7 +38,7 @@ window.STORE_DATA = {
    },
    {
     "name": "الجيزة",
-    "price": 100
+    "price": 75
    }
   ],
   "tiktokVisible": true,
