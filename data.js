@@ -55,7 +55,7 @@ window.STORE_DATA = {
    "sizes": [
     "M",
     "L",
-    "XL)"
+    "XL"
    ]
   },
   {
