@@ -37,8 +37,8 @@ window.STORE_DATA = {
     "price": 50
    }
   ],
-  "tiktokVisible": false,
-  "tiktokUrl": "https://www.tiktok.com/"
+  "tiktokVisible": true,
+  "tiktokUrl": "https://www.tiktok.com"
  },
  "products": [
   {
