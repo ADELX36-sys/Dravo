@@ -55,6 +55,14 @@ window.STORE_DATA = {
    {
     "name": "مطروح",
     "price": 100
+   },
+   {
+    "name": "كفر الشيخ",
+    "price": 100
+   },
+   {
+    "name": "الغربية",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
