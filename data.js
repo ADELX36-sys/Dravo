@@ -10,8 +10,8 @@ window.STORE_DATA = {
   "instapay": "adel.azzab@instapay",
   "vodafone": "01068182051",
   "shippingNote": "الشحن لكل المحافظات، والتفاصيل واتساب",
-  "primary": "#f50505",
-  "accent": "#f59e0b",
+  "primary": "#d23232",
+  "accent": "#f50aab",
   "bg": "#0f0b1e",
   "card": "#1a1433",
   "text": "#f5f3ff",
@@ -28,6 +28,21 @@ window.STORE_DATA = {
   "passHash": "96baff3fd482e769d515376825c899daaeed956f297a9966aca06cd7d2c77e0e"
  },
  "products": [
+  {
+   "id": "p1796056678035",
+   "name": "تيشيرت Basic",
+   "category": "تيشيرتات",
+   "price": 650,
+   "discount": 10,
+   "images": [],
+   "desc": "تيشيرت قطن 100%",
+   "soldOut": false,
+   "sizes": [
+    "M",
+    "L",
+    "XL)"
+   ]
+  },
   {
    "id": "p1796056626291",
    "name": "تيشيرت بولو",
