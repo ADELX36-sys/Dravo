@@ -9,5 +9,9 @@
  chips();render();
  $("abt").textContent=S.aboutTitle;$("abp").textContent=String(S.aboutText).split("\n")[0];$("abl").href=X.href("about.html");
  $("cod").textContent=S.codNote||"متاح";$("pi").textContent=S.instapay;$("pv").textContent=S.vodafone;$("shipn").textContent=S.shippingNote;
+ var contact=document.createElement("div");contact.className="row home-contact";
+ var waLink=document.createElement("a");waLink.className="btn wa";waLink.target="_blank";waLink.rel="noopener";waLink.href=X.wa("السلام عليكم، عايز أستفسر عن منتجات "+X.NAME);waLink.textContent="راسلنا على واتساب";contact.appendChild(waLink);
+ var tt=X.socialUrl("tiktok");if(tt){var ta=document.createElement("a");ta.className="btn tiktok-contact";ta.href=tt;ta.target="_blank";ta.rel="noopener noreferrer";ta.textContent="تابعنا على TikTok";contact.appendChild(ta)}
+ $("shipn").closest('.pay').appendChild(contact);
  $("cpi").onclick=function(){X.cp(S.instapay,this)};$("cpv").onclick=function(){X.cp(S.vodafone,this)};
 })();
