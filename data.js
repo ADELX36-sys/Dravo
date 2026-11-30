@@ -10,7 +10,7 @@ window.STORE_DATA = {
   "instapay": "adel.azzab@instapay",
   "vodafone": "01068182051",
   "shippingNote": "الشحن لكل المحافظات، والتفاصيل واتساب",
-  "primary": "#d23232",
+  "primary": "#780ce4",
   "accent": "#f50aab",
   "bg": "#0f0b1e",
   "card": "#1a1433",
