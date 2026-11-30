@@ -34,7 +34,11 @@ window.STORE_DATA = {
   "shippingRates": [
    {
     "name": "القاهرة",
-    "price": 50
+    "price": 75
+   },
+   {
+    "name": "الجيزة",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
@@ -42,7 +46,8 @@ window.STORE_DATA = {
   "facebookVisible": true,
   "instagramVisible": true,
   "facebookUrl": "https://web.telegram.org/k/#@Shazambot",
-  "instagramUrl": "https://web.telegram.org/k/#@Shazambot"
+  "instagramUrl": "https://web.telegram.org/k/#@Shazambot",
+  "freeShippingThreshold": 0
  },
  "products": [
   {
