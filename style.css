@@ -194,3 +194,7 @@ html{scroll-padding-bottom:170px}
 @media(max-width:800px){.admin-page .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible}.admin-page .tabs .chip{font-size:12px;padding:11px 4px;white-space:normal;line-height:1.4;min-height:44px;display:grid;place-items:center}.admin-page .tabs .chip[data-t=info]{font-size:11px}.admin-page .tabs .chip[data-t=shipping]{border:1px solid #c53d4538}}
 
 .about-list{list-style:none;margin:14px 0 20px;padding:0}.about-list li{margin:12px 0;line-height:1.9}.about-tagline{font-weight:700;direction:ltr;text-align:right}.tiktok-contact,.inline-tiktok{display:inline-flex;gap:8px;align-items:center;justify-content:center}.tiktok-contact svg,.inline-tiktok svg{flex:none}
+
+body[data-page="cart"] .checkout-fields[hidden],body[data-page="cart"] .deposit-proof[hidden]{display:none!important}
+body[data-page="checkout"] textarea,body[data-page="checkout"] input,body[data-page="cart"] textarea,body[data-page="cart"] input{resize:none}
+#customerAddress{resize:none;min-height:112px;max-height:160px;overflow:auto}
