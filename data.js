@@ -138,7 +138,7 @@ window.STORE_DATA = {
    },
    {
     "name": "1. الوادي الجديد",
-    "price": 100
+    "price": 180
    }
   ],
   "tiktokVisible": true,
