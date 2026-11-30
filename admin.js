@@ -3,6 +3,7 @@ var $=function(i){return document.getElementById(i)};
 var D; try{D=JSON.parse(localStorage.getItem("rs_draft")||"null")}catch(e){}
 var fromDraft=!!D; if(!D)D=JSON.parse(JSON.stringify(window.STORE_DATA));
 var S=D.settings, tab="products", dirty=false;
+var DF=window.DRAVO_DEFAULTS||{};Object.keys(DF).forEach(function(k){if(S[k]==null||S[k]==="")S[k]=DF[k]});
 var esc=function(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML};
 async function hash(u,t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rs:"+u.trim().toLowerCase()+":"+t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function gh(){try{var g=JSON.parse(localStorage.getItem("rs_gh")||"null");return g&&g.repo&&g.token?g:null}catch(e){return null}}
@@ -95,6 +96,7 @@ function pSale(v){
 /* look */
 function pLook(v){
   v.innerHTML='<div class="panel"><h2>النصوص</h2>'+inp("اسم المتجر","name")+inp("الشعار تحت الاسم","tagline")+inp("عنوان الواجهة","heroTitle")+inp("نص الواجهة","heroSub")+inp("شريط الإعلان (فاضي لإخفائه)","announcement")+'</div>'+
+  '<div class="panel"><h2>صفحة من نحن وتواصل معنا</h2>'+inp("عنوان من نحن","aboutTitle")+'<label>نص من نحن (كل سطر فقرة)</label><textarea data-k="aboutText" rows="5">'+esc(S.aboutText)+'</textarea>'+inp("ميزات قصيرة (افصل بـ | )","aboutHighlights")+inp("عنوان صفحة التواصل","contactTitle")+'<label>نص صفحة التواصل</label><textarea data-k="contactText" rows="3">'+esc(S.contactText)+'</textarea></div>'+
   '<div class="panel"><h2>الألوان</h2><div class="two"><div>'+inp("اللون الأساسي","primary",S,"color")+'</div><div>'+inp("لون التمييز","accent",S,"color")+'</div><div>'+inp("الخلفية","bg",S,"color")+'</div><div>'+inp("لون الكروت","card",S,"color")+'</div><div>'+inp("لون الكتابة","text",S,"color")+'</div></div><button class="btn ghost sm" id="rst" style="margin-top:10px">رجّع الألوان الافتراضية</button></div>'+
   '<div class="panel"><h2>صورة الواجهة</h2><input type="file" id="hf" accept="image/*"><button class="btn ghost sm" id="hx" style="margin-top:8px">شيل الصورة</button></div>';
   bind(v,S);$("hf").onchange=async function(){S.heroImage=await shrink(this.files[0],1400,.7);save();alert("تمت إضافة الصورة")};
