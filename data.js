@@ -71,6 +71,26 @@ window.STORE_DATA = {
    {
     "name": "الدقهلية",
     "price": 100
+   },
+   {
+    "name": "دمياط",
+    "price": 100
+   },
+   {
+    "name": "بورسعيد",
+    "price": 100
+   },
+   {
+    "name": "الإسماعيلية",
+    "price": 100
+   },
+   {
+    "name": "السويس",
+    "price": 100
+   },
+   {
+    "name": "الشرقية",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
