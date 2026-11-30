@@ -119,6 +119,26 @@ window.STORE_DATA = {
    {
     "name": "سوهاج",
     "price": 100
+   },
+   {
+    "name": "قنا",
+    "price": 100
+   },
+   {
+    "name": "الأقصر",
+    "price": 100
+   },
+   {
+    "name": "أسوان",
+    "price": 100
+   },
+   {
+    "name": "البحر الأحمر",
+    "price": 100
+   },
+   {
+    "name": "1. الوادي الجديد",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
