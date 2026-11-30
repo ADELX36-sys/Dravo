@@ -81,7 +81,7 @@ window.STORE_DATA = {
   },
   {
    "id": "p2",
-   "name": "هودي رمادي",
+   "name": "هودي اسود",
    "category": "هوديز",
    "price": 700,
    "discount": 0,
