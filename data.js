@@ -30,7 +30,7 @@ window.STORE_DATA = {
  "products": [
   {
    "id": "p1796056678035",
-   "name": "تيشيرت Basic",
+   "name": "تيشيرت Basic اسود",
    "category": "تيشيرتات",
    "price": 650,
    "discount": 10,
