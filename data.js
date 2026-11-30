@@ -47,7 +47,7 @@ window.STORE_DATA = {
   },
   {
    "id": "p1796056626291",
-   "name": "تيشيرت بولو",
+   "name": "تيشيرت بولو اسود",
    "category": "تيشيرتات",
    "price": 500,
    "discount": 0,
