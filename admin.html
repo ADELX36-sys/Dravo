@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap" style="max-width:760px">
+<div id="login" class="panel hide"><h2 id="ltitle">دخول الأدمن</h2><p class="cat" id="lsub"></p>
+<label>اسم المستخدم</label><input id="un" autocomplete="username" autocapitalize="none"><label>كلمة السر</label><input type="password" id="pw" autocomplete="current-password"><div id="pw2w" class="hide"><label>أعد كتابة كلمة السر</label><input type="password" id="pw2"></div>
+<p id="lerr" style="color:#f87171;margin-top:8px"></p><button class="btn" id="lbtn" style="margin-top:10px">دخول</button></div>
+<div id="app" class="hide">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h1 class="logo" id="atitle"></h1><div><a class="btn ghost sm" href="index.html?preview=1" target="_blank">معاينة</a> <button class="btn ghost sm" id="out">خروج</button></div></div>
+<div class="note hide" id="dirty"></div>
+<div class="tabs" id="tabs"></div><div id="view"></div></div></div>
+<script src="data.js"></script><script src="admin.js"></script></body></html>
