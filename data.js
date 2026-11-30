@@ -135,5 +135,14 @@ window.STORE_DATA = {
    "desc": "جينز ثقيل بتصميم كلاسيك.",
    "soldOut": false
   }
+ ],
+ "discountCodes": [
+  {
+   "code": "DRAVO1",
+   "type": "percent",
+   "value": 10,
+   "maxUses": null,
+   "active": false
+  }
  ]
 };
