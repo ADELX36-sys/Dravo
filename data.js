@@ -38,7 +38,9 @@ window.STORE_DATA = {
    }
   ],
   "tiktokVisible": true,
-  "tiktokUrl": "https://www.tiktok.com"
+  "tiktokUrl": "https://www.tiktok.com",
+  "facebookVisible": true,
+  "instagramVisible": true
  },
  "products": [
   {
