@@ -54,7 +54,7 @@ window.STORE_DATA = {
    },
    {
     "name": "مطروح",
-    "price": 100
+    "price": 150
    },
    {
     "name": "كفر الشيخ",
@@ -78,7 +78,7 @@ window.STORE_DATA = {
    },
    {
     "name": "بورسعيد",
-    "price": 100
+    "price": 110
    },
    {
     "name": "الإسماعيلية",
