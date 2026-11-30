@@ -138,7 +138,7 @@ window.STORE_DATA = {
  ],
  "discountCodes": [
   {
-   "code": "DRAVO1",
+   "code": "DRAVOMXLD10",
    "type": "percent",
    "value": 10,
    "maxUses": null,
