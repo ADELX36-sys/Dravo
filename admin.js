@@ -4,11 +4,12 @@ var D; try{D=JSON.parse(localStorage.getItem("rs_draft")||"null")}catch(e){}
 var fromDraft=!!D; if(!D)D=JSON.parse(JSON.stringify(window.STORE_DATA));
 if(!Array.isArray(D.discountCodes))D.discountCodes=[];
 var S=D.settings, tab="products", dirty=false;
-var DF=window.DRAVO_DEFAULTS||{};Object.keys(DF).forEach(function(k){if(S[k]==null||S[k]==="")S[k]=DF[k]});
+var DF=window.DRAVO_DEFAULTS||{};Object.keys(DF).forEach(function(k){if(S[k]==null||(S[k]===""&&!(S.aboutCopyVersion&&k==="aboutHighlights")))S[k]=DF[k]});
+  if(!S.aboutCopyVersion&&window.DRAVO_ABOUT_V2)Object.assign(S,window.DRAVO_ABOUT_V2);
 var esc=function(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML.replace(/"/g,"&quot;")};
 async function hash(u,t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rs:"+u.trim().toLowerCase()+":"+t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function gh(){try{var g=JSON.parse(localStorage.getItem("rs_gh")||"null");return g&&g.repo&&g.token?g:null}catch(e){return null}}
-function setMsg(t,ok){var d=$("dirty");d.classList.remove("hide");d.textContent=t;d.style.borderColor=ok===false?"#dc2626":ok?"#22c55e":"";}
+function setMsg(t,ok){var d=$("dirty");d.classList.remove("hide");var out=t;if(t.indexOf('التعديلات محفوظة في متصفحك بس')===0||t.indexOf('فيه تعديلات محفوظة')===0)out='محفوظ محليًا · افتح نشر لرفعه';else if(t.indexOf('تم النشر.')===0)out='تم النشر بنجاح';else if(t.indexOf('جاري تجهيز النشر')===0)out='محفوظ · جاري تجهيز النشر';d.textContent=out;d.style.borderColor=ok===false?"#dc2626":ok?"#22c55e":"";}
 var timer=null,busy=false,again=false;
 function save(){localStorage.setItem("rs_modified",new Date().toISOString());localStorage.setItem("rs_draft",JSON.stringify(D));dirty=true;refreshDashboard();
   if(gh()){setMsg("جاري تجهيز النشر...");clearTimeout(timer);timer=setTimeout(publish,2000)}
@@ -51,26 +52,47 @@ function showLogin(){
 }
 function start(){$("login").classList.add("hide");$("app").classList.remove("hide");$("atitle").textContent=String(S.name||"DRAVO").toUpperCase()+" - إدارة";tabs();draw();refreshDashboard()}
 $("out").onclick=function(){sessionStorage.removeItem("rs_in");location.reload()};
-var TABS=[["products","المنتجات"],["sale","الخصومات"],["look","الشكل"],["info","الدفع والتواصل"],["publish","نشر"],["pass","الحساب"]];
-function dateText(t){if(!t)return "لم يُسجل نشر من هذا المتصفح";return new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"})}
+var TABS=[["products","المنتجات"],["sale","الخصومات"],["look","الشكل"],["info","الدفع والتواصل"],["shipping","الشحن"],["publish","نشر"],["pass","الحساب"]];
+function dateText(t){if(!t)return "لا يوجد نشر مسجل";return new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"})}
 function exportData(){var b=new Blob(["window.STORE_DATA = "+JSON.stringify(D,null,1)+";\n"],{type:"text/javascript"}),x=document.createElement("a"),u=URL.createObjectURL(b);x.href=u;x.download="data.js";x.click();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
 function refreshDashboard(){var v=$("dashboard");if(!v)return;var discounted=D.products.filter(function(p){return Math.max(+p.discount||0,+S.globalDiscount||0)>0}).length;
- v.innerHTML='<div class="stat"><span>المنتجات</span><b>'+D.products.length+'</b></div><div class="stat"><span>الأقسام</span><b>'+cats().length+'</b></div><div class="stat"><span>منتجات بخصم</span><b>'+discounted+'</b></div><div class="stat publish-stat"><span>آخر نشر ناجح من هذا المتصفح</span><strong>'+esc(dateText(localStorage.getItem("rs_last_publish")))+'</strong><div class="quick-actions"><button class="btn sm" id="quickpublish">نشر الآن</button><button class="btn ghost sm" id="quickbackup">نسخة احتياطية</button></div></div>';
+ v.innerHTML='<div class="stat"><span>المنتجات</span><b>'+D.products.length+'</b></div><div class="stat"><span>الأقسام</span><b>'+cats().length+'</b></div><div class="stat"><span>عليها خصم</span><b>'+discounted+'</b></div><div class="stat publish-stat"><span>آخر نشر</span><strong>'+esc(dateText(localStorage.getItem("rs_last_publish")))+'</strong><div class="quick-actions"><button class="btn sm" id="quickpublish">نشر الآن</button><button class="btn ghost sm" id="quickbackup">نسخة احتياطية</button></div></div>';
  $("quickpublish").onclick=function(){if(gh())publish();else{tab="publish";edit=null;tabs();draw()}};$("quickbackup").onclick=exportData;
 }
 function tabs(){$("tabs").innerHTML=TABS.map(function(t){return '<button class="chip'+(t[0]==tab?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")}
 document.addEventListener("click",function(e){var t=e.target.dataset&&e.target.dataset.t;if(t){tab=t;edit=null;tabs();draw();refreshDashboard()}});
 var edit=null;
 function cats(){var c=(S.categories||[]).slice();D.products.forEach(function(p){if(p.category&&c.indexOf(p.category)<0)c.push(p.category)});return c}
-function draw(){var v=$("view");({products:pProducts,sale:pSale,look:pLook,info:pInfo,publish:pPublish,pass:pPass})[tab](v);decorate(v)}
+function draw(){var v=$("view");({products:pProducts,sale:pSale,look:pLook,info:pInfo,shipping:pShipping,publish:pPublish,pass:pPass})[tab](v);decorate(v)}
 function decorate(v){
  var summaries={products:["إدارة المنتجات والأقسام","اضغط تعديل لتغيير صور المنتج وسعره ومقاساته. حفظ المنتج يحفظ المسودة، ولو GitHub مربوط ينشر تلقائيًا."],sale:["إدارة الخصومات","خصم عام للمتجر أو نسبة مستقلة لكل منتج. التغييرات محفوظة عند تغيير الحقل."],look:["شكل الموقع ومحتواه","غير نصوص الواجهة وصفحات التعريف والألوان والصور. افتح معاينة لرؤية المسودة."],info:["الطلب والدفع وحسابات التواصل","كل أرقام التواصل وبيانات التحويل وروابط السوشيال ميديا في مكان واحد."],publish:["حفظ التعديلات ونشرها","المسودة في هذا المتصفح فقط. بعد ربط GitHub، كل تغيير يُنشر تلقائيًا في data.js."],pass:["حساب الإدارة","بيانات الدخول خاصة بلوحة الإدارة ولا تظهر في صفحات المتجر."]};
- var a=summaries[tab];v.insertAdjacentHTML("afterbegin",'<div class="admin-guide"><h2>'+a[0]+'</h2><p class="section-intro">'+a[1]+'</p></div>');
+ summaries.shipping=["الشحن",""];var a=summaries[tab];v.insertAdjacentHTML("afterbegin",'<div class="admin-guide"><h2>'+a[0]+'</h2><p class="section-intro">'+a[1]+'</p></div>');
  v.querySelectorAll('[data-k]').forEach(function(e){if(!e.id)e.id='field-'+e.dataset.k;var l=e.previousElementSibling;if(l&&l.tagName==='LABEL')l.htmlFor=e.id});
  var custom={so:"فعّله ليظهر المنتج غير متاح وتختفي أزرار الطلب له.",files:"ارفع صورة أو أكثر. يتم تصغير الصور وتخزينها في بيانات المتجر، فقلل العدد والحجم لسرعة التحميل.",url:"رابط مباشر لصورة يبدأ بـ https://، ثم اخرج من الحقل لإضافتها.",hf:"صورة خلفية الواجهة في الرئيسية. زر شيل الصورة يعيد الخلفية الملونة.",qf:"صورة رمز التحويل التي تظهر في نافذة Instapay وصفحة التواصل.",g1:"اسم حساب GitHub واسم المستودع، مثل adelx36-sys/Dravo. ليس رابط الموقع.",g2:"الفرع المنشور على GitHub Pages، غالبًا main.",g3:"التوكن يُحفظ في هذا المتصفح فقط ولا يدخل في data.js. يحتاج Contents: Read and write للمستودع المطلوب.",nu:"اسم الدخول للوحة الإدارة فقط. تغييره يحتاج كلمة سر جديدة مع الحفظ.",n1:"كلمة سر جديدة من 8 أحرف على الأقل. لا تكتبها إلا لو هتغير بيانات الدخول."};
  Object.keys(custom).forEach(function(id){var e=$(id);if(e&&v.contains(e)){var at=e.type==='checkbox'?e.parentElement:e;at.insertAdjacentHTML("afterend",hint(custom[id]))}});
  v.querySelectorAll('textarea[data-k]').forEach(function(e){e.insertAdjacentHTML("afterend",hint(HINTS[e.dataset.k]||"وصف المنتج في صفحته الخاصة."))});
  v.querySelectorAll('[data-pd]').forEach(function(e){e.setAttribute("aria-label","نسبة خصم المنتج");e.parentElement.insertAdjacentHTML("beforeend",hint("خصم هذا المنتج فقط. 0 يلغي الخصم الخاص."))});
+ compactAdmin(v);
+}
+function helpFold(el){if(el.closest('.micro-help'))return;var t=el.textContent.trim();if(!t){el.remove();return}var d=document.createElement('details');d.className='micro-help';var summary=document.createElement('summary');summary.textContent='؟';summary.setAttribute('aria-label','مساعدة');el.parentNode.insertBefore(d,el);d.appendChild(summary);d.appendChild(el)}
+function foldGroup(node,title,open){if(node.dataset.folded)return;node.dataset.folded='1';var head=document.createElement('button');head.type='button';head.className='fold-head';head.setAttribute('aria-expanded',open?'true':'false');var label=document.createElement('span');label.textContent=title;head.appendChild(label);head.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>');var body=document.createElement('div');body.className='fold-body';body.hidden=!open;while(node.firstChild)body.appendChild(node.firstChild);node.appendChild(head);node.appendChild(body);head.onclick=function(){var on=head.getAttribute('aria-expanded')==='true';head.setAttribute('aria-expanded',!on);body.hidden=on};}
+function compactAdmin(v){
+ var guide=v.querySelector('.admin-guide .section-intro');if(guide)guide.remove();
+ v.querySelectorAll('.section-intro').forEach(helpFold);
+ v.querySelectorAll('.field-hint').forEach(function(e){if(e.hasAttribute('data-date-confirm'))return;if(e.textContent.trim().split(/\s+/).length>6)helpFold(e)});
+ // Separate backup and reset into independent collapsed groups.
+ if(tab==='publish'){var reset=document.getElementById('rs');if(reset){var panel=reset.closest('.panel'),h=Array.from(panel.children).find(function(n){return n.tagName==='H2'&&n.textContent.indexOf('رجوع')>=0});if(h){var other=document.createElement('div');other.className='panel';var node=h;while(node){var next=node.nextSibling;other.appendChild(node);node=next}panel.after(other)}}}
+ // Fold each social account and coupon, keeping their controls intact.
+ v.querySelectorAll('.social-setting').forEach(function(n){var h=n.querySelector('h3'),t=h?h.textContent:'حساب تواصل';if(h)h.remove();foldGroup(n,t,false)});
+ v.querySelectorAll('.code-editor').forEach(function(n,i){var c=D.discountCodes[i];foldGroup(n,(c?c.code:'كود خصم')+' · '+(c?codeStatus(c):''),false)});
+ // Each category or setting group is a single, quiet card.
+ Array.from(v.children).filter(function(n){return n.classList.contains('panel')}).forEach(function(n,i){
+  var h=n.querySelector(':scope > h2'),nested=n.querySelector(':scope > div > h2'),t=h?h.textContent:nested?nested.textContent:'إعدادات';
+  if(h)h.remove();else if(nested)nested.remove();
+  var most=(tab==='sale'?i===2:i===0);foldGroup(n,t,most);
+ });
+ // Long standalone notices only appear when requested.
+ v.querySelectorAll('.fold-body>.note').forEach(function(e){if(e.textContent.length>100)helpFold(e)});
 }
 var HINTS={
  name:"اسم البراند في رأس الموقع وتذييله ورسائل الطلب. يظهر بحروف كبيرة دائمًا.",
@@ -138,7 +160,7 @@ function arabicDate(iso){if(!iso||!Number.isFinite(Date.parse(iso)))return '';re
 function dateConfirm(c,k){return (k==='startsAt'?'يبدأ: ':'ينتهي: ')+(c[k]?arabicDate(c[k]):k==='startsAt'?'فور تفعيل الكود، بدون موعد بداية محدد':'بدون موعد انتهاء محدد')+'، بتوقيت القاهرة'}
 function refreshDateConfirm(e){var row=e.closest('[data-code-row]'),c=D.discountCodes[+row.dataset.codeRow];row.querySelectorAll('[data-date-confirm]').forEach(function(x){x.textContent=dateConfirm(c,x.dataset.dateConfirm)})}
 function codeStatus(c){var now=Date.now();if(!c.active)return 'غير نشط';if(c.endsAt&&now>=Date.parse(c.endsAt))return 'منتهي';if(c.startsAt&&now<Date.parse(c.startsAt))return 'مجدول، لم يبدأ';return 'نشط الآن'}
-function refreshCodeStatus(){document.querySelectorAll('[data-code-status]').forEach(function(e){var c=D.discountCodes[+e.dataset.codeStatus];if(c)e.textContent=codeStatus(c)})}
+function refreshCodeStatus(){document.querySelectorAll('[data-code-status]').forEach(function(e){var c=D.discountCodes[+e.dataset.codeStatus];if(c){e.textContent=codeStatus(c);var h=e.closest('.code-editor');if(h&&h.querySelector('.fold-head>span'))h.querySelector('.fold-head>span').textContent=c.code+' · '+codeStatus(c)}})}
 setInterval(refreshCodeStatus,30000);
 function drawCodes(v){
  var box=document.createElement('section');box.className='panel';box.id='discountCodes';
@@ -158,21 +180,21 @@ function drawCodes(v){
 /* look */
 function pLook(v){
   v.innerHTML='<div class="panel"><h2>الصفحة الرئيسية وهوية البراند</h2>'+inp("اسم المتجر","name")+inp("الشعار تحت الاسم","tagline")+inp("عنوان الواجهة","heroTitle")+inp("نص الواجهة","heroSub")+inp("شريط الإعلان (فاضي لإخفائه)","announcement")+'</div>'+
-  '<div class="panel"><h2>صفحات من نحن والتواصل</h2>'+inp("عنوان من نحن","aboutTitle")+'<label>نص من نحن (كل سطر فقرة)</label><textarea data-k="aboutText" rows="5">'+esc(S.aboutText)+'</textarea>'+inp("ميزات قصيرة (افصل بـ | )","aboutHighlights")+inp("عنوان صفحة التواصل","contactTitle")+'<label>نص صفحة التواصل</label><textarea data-k="contactText" rows="3">'+esc(S.contactText)+'</textarea></div>'+
+  '<div class="panel"><h2>صفحات من نحن والتواصل</h2>'+inp("عنوان من نحن","aboutTitle")+'<label>نص من نحن (كل سطر فقرة)</label><textarea data-k="aboutText" rows="5">'+esc(S.aboutText)+'</textarea>'+inp("ميزات قصيرة (افصل بـ | )","aboutHighlights")+inp("نص زر صفحة من نحن","aboutCta")+inp("عنوان صفحة التواصل","contactTitle")+'<label>نص صفحة التواصل</label><textarea data-k="contactText" rows="3">'+esc(S.contactText)+'</textarea></div>'+
   '<div class="panel"><h2>ألوان المتجر</h2><p class="section-intro">السعر يظل مقروءًا تلقائيًا مهما كان لون التمييز. التغيير لا يمس بيانات المنتجات.</p><div class="two"><div>'+inp("اللون الأساسي","primary",S,"color")+'</div><div>'+inp("لون التمييز","accent",S,"color")+'</div><div>'+inp("الخلفية","bg",S,"color")+'</div><div>'+inp("لون الكروت","card",S,"color")+'</div><div>'+inp("لون الكتابة","text",S,"color")+'</div></div><button class="btn ghost sm" id="rst" style="margin-top:10px">رجّع الألوان الافتراضية</button></div>'+
   '<div class="panel"><h2>صورة الواجهة</h2><input type="file" id="hf" accept="image/*"><button class="btn ghost sm" id="hx" style="margin-top:8px">شيل الصورة</button></div>';
   bind(v,S);$("hf").onchange=async function(){if(!this.files[0])return;S.heroImage=await shrink(this.files[0],1400,.7);save();alert("تمت إضافة الصورة")};
   $("hx").onclick=function(){S.heroImage="";save()};
   $("rst").onclick=function(){if(!confirm("ترجع الألوان الخمسة الافتراضية؟ ألوانك الحالية هتتغير."))return;Object.assign(S,{primary:"#7c3aed",accent:"#f59e0b",bg:"#0f0b1e",card:"#1a1433",text:"#f5f3ff"});save();pLook(v);decorate(v)};
 }
+function pShipping(v){v.innerHTML='<div class="panel" id="shippingSettings"></div>';drawShipping();var extra=document.createElement('div');extra.className='panel';extra.innerHTML='<h2>الشحن المجاني</h2>';var input=v.querySelector('[data-k=freeShippingThreshold]');if(input){var label=input.previousElementSibling,help=input.nextElementSibling;extra.appendChild(label);extra.appendChild(input);if(help)extra.appendChild(help)}v.appendChild(extra);bind(v,S)}
 function pInfo(v){
- v.innerHTML='<div class="panel"><h2>طلبات واتساب والشحن</h2>'+inp("رقم واتساب الطلبات","whatsapp")+inp("تفاصيل الشحن","shippingNote")+inp("الدفع عند الاستلام","codNote")+'</div>'+
- '<div class="panel" id="shippingSettings"></div>'+
+ v.innerHTML='<div class="panel"><h2>الطلب والتواصل</h2>'+inp("رقم واتساب الطلبات","whatsapp")+inp("تفاصيل الشحن","shippingNote")+inp("الدفع عند الاستلام","codNote")+'</div>'+
  '<div class="panel"><h2>بيانات التحويل والدفع</h2>'+inp("عنوان Instapay","instapay")+inp("رقم فودافون كاش","vodafone")+'<label for="qf">صورة QR الخاصة بـ Instapay</label><img src="'+esc(S.instapayQr||"qr-instapay.jpg")+'" alt="رمز التحويل الحالي" style="width:140px;background:#fff;border-radius:10px"><input type="file" id="qf" accept="image/*" style="margin-top:8px"></div>'+
  '<div class="panel"><h2>روابط السوشيال ميديا</h2><p class="section-intro">TikTok يظهر فوق زر واتساب العائم في كل الصفحات. كل حساب مفعّل يظهر أيضًا أسفل الموقع. الرابط الفارغ مخفي حتى لو زر الإظهار مفعّل.</p>'+
  [["tiktok","TikTok"],["instagram","Instagram"],["facebook","Facebook"]].map(function(a){var k=a[0],n=a[1];return '<div class="social-setting"><h3>'+n+'</h3><label for="'+k+'Url">رابط حساب '+n+'</label><input type="url" dir="ltr" id="'+k+'Url" data-k="'+k+'Url" value="'+esc(S[k+"Url"]||"")+'" placeholder="https://"><small class="field-hint">الصق رابط الحساب كاملًا من التطبيق. يبدأ بـ https://. '+(k==="tiktok"?'يستخدمه الزر العائم ورابط التذييل.':'يظهر رابطه أسفل كل صفحات الموقع.')+'</small><label class="switch"><input type="checkbox" data-social="'+k+'" '+(S[k+"Visible"]?'checked':'')+'>إظهار '+n+' على الموقع</label>'+hint('إيقافه يخفي الحساب بدون حذف الرابط المحفوظ.')+'</div>'}).join('')+'</div>';
- drawShipping();bind(v,S);v.querySelectorAll('[data-social]').forEach(function(e){e.onchange=function(){S[e.dataset.social+'Visible']=e.checked;save()}});
- v.querySelectorAll('input[type=url]').forEach(function(e){e.onchange=function(){var u=e.value.trim();if(u){try{var x=new URL(u);if(!/^https?:$/.test(x.protocol))throw Error()}catch(err){e.setCustomValidity('اكتب رابطًا كاملًا يبدأ بـ https://');e.reportValidity();return}}e.setCustomValidity('');S[e.dataset.k]=u;save()};e.oninput=function(){e.setCustomValidity('')}});
+ bind(v,S);v.querySelectorAll('[data-social]').forEach(function(e){e.onchange=function(){S[e.dataset.social+'Visible']=e.checked;save()}});
+ v.querySelectorAll('input[type=url]').forEach(function(e){e.onchange=function(){var u=e.value.trim();if(u){try{var x=new URL(u);if(!/^https?:$/.test(x.protocol))throw Error()}catch(err){e.setCustomValidity('اكتب رابطًا كاملًا يبدأ بـ https://');e.reportValidity();return}}e.setCustomValidity('');S[e.dataset.k]=u;if(u){var key=e.dataset.k.replace(/Url$/,'');S[key+'Visible']=true;var toggle=v.querySelector('[data-social='+key+']');if(toggle)toggle.checked=true}save()};e.oninput=function(){e.setCustomValidity('')}});
  $("qf").onchange=async function(){if(!this.files[0])return;S.instapayQr=await shrink(this.files[0],700,.9);save();pInfo(v);decorate(v)};
 }
 function drawShipping(){var box=$('shippingSettings');if(!Array.isArray(S.shippingRates))S.shippingRates=[];

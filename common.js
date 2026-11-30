@@ -2,7 +2,8 @@
   var preview=/[?&]preview=1/.test(location.search), D=window.STORE_DATA;
   if(preview){try{var dr=JSON.parse(localStorage.getItem("rs_draft")||"null");if(dr)D=dr}catch(e){}}
   var S=D.settings; var DF=window.DRAVO_DEFAULTS||{};
-  Object.keys(DF).forEach(function(k){if(S[k]==null||S[k]==="")S[k]=DF[k]});
+  Object.keys(DF).forEach(function(k){if(S[k]==null||(S[k]===""&&!(S.aboutCopyVersion&&k==="aboutHighlights")))S[k]=DF[k]});
+  if(!S.aboutCopyVersion&&window.DRAVO_ABOUT_V2)Object.assign(S,window.DRAVO_ABOUT_V2);
   var NAME=String(S.name||"DRAVO").toUpperCase();
   var root=document.documentElement.style;
   ["primary","accent","bg","card","text"].forEach(function(k){if(S[k])root.setProperty("--"+k,S[k])});
@@ -57,12 +58,13 @@
   var socialLinks=[["instagram","Instagram"],["facebook","Facebook"]].map(function(a){var u=socialUrl(a[0]);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+a[1]+'</a>':""}).join("");
   if(socialLinks)ftr+='<div class="social-links" aria-label="حسابات التواصل الاجتماعي">'+socialLinks+'</div>';
   $("ftr").innerHTML=ftr;
+  var TT_INLINE="<svg width=\"20\" height=\"23\" viewBox=\"0 0 24 28\" aria-hidden=\"true\"><path d=\"M14 2h4c.3 3 1.9 4.7 5 5v4c-1.8 0-3.5-.5-5-1.5V19a7 7 0 1 1-7-7v4a3 3 0 1 0 3 3V2z\" fill=\"white\"/><path d=\"M14 2v17a3 3 0 0 1-5 2\" fill=\"none\" stroke=\"#25f4ee\" stroke-width=\"1.5\"/><path d=\"M18 3c.8 2.5 2 3.5 5 4\" fill=\"none\" stroke=\"#fe2c55\" stroke-width=\"1.5\"/></svg>";
   var ttContact=socialUrl("tiktok");
   if(ttContact){
     var contactAnchor=$("wab");
-    if(contactAnchor){var group=document.createElement("div");group.className="contact-actions";contactAnchor.parentNode.insertBefore(group,contactAnchor);group.appendChild(contactAnchor);var tla=document.createElement("a");tla.className="btn tiktok-contact big";tla.href=ttContact;tla.target="_blank";tla.rel="noopener noreferrer";tla.textContent="تابعنا على TikTok";group.appendChild(tla)}
+    if(contactAnchor){var group=document.createElement("div");group.className="contact-actions";contactAnchor.parentNode.insertBefore(group,contactAnchor);group.appendChild(contactAnchor);var tla=document.createElement("a");tla.className="btn tiktok-contact big";tla.href=ttContact;tla.target="_blank";tla.rel="noopener noreferrer";tla.innerHTML=TT_INLINE+'<span>تابعنا على TikTok</span>';group.appendChild(tla)}
     var footContact=document.querySelector("#ftr .fwrap>div:last-child");
-    if(footContact){var fl=document.createElement("a");fl.href=ttContact;fl.target="_blank";fl.rel="noopener noreferrer";fl.className="inline-tiktok";fl.textContent="TikTok";footContact.appendChild(fl)}
+    if(footContact){var fl=document.createElement("a");fl.href=ttContact;fl.target="_blank";fl.rel="noopener noreferrer";fl.className="inline-tiktok";fl.innerHTML=TT_INLINE+'<span>TikTok</span>';footContact.appendChild(fl)}
   }
 
   var fab=document.createElement("a");fab.className="fab";fab.target="_blank";fab.rel="noopener";fab.setAttribute("aria-label","واتساب");fab.href=wa("السلام عليكم، عايز أستفسر عن منتجات "+NAME);fab.innerHTML=ICON_WA;document.body.appendChild(fab);
@@ -72,7 +74,7 @@
     document.body.appendChild(tf)}
   // Keep floating shortcuts clear of payment QR codes and order controls.
   var floatQueued=false;
-  function safeFloats(){floatQueued=false;var targets=document.querySelectorAll('.qr,#qr,.btns,.contact-actions,.pay,.cart-summary,.cart-item');
+  function safeFloats(){floatQueued=false;var targets=document.querySelectorAll('.qr,#qr,.btns,.contact-actions,.pay,.cart-summary,.cart-item,.about-list');
     document.querySelectorAll('.fab').forEach(function(f){var r=f.getBoundingClientRect(),blocked=false;
       targets.forEach(function(t){var a=t.getBoundingClientRect();if(r.left<a.right+6&&r.right>a.left-6&&r.top<a.bottom+6&&r.bottom>a.top-6)blocked=true});
       f.classList.toggle('fab-obscured',blocked);
