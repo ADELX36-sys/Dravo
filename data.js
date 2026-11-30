@@ -142,7 +142,7 @@ window.STORE_DATA = {
    "type": "percent",
    "value": 10,
    "maxUses": null,
-   "active": false
+   "active": true
   }
  ]
 };
