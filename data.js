@@ -36,7 +36,8 @@ window.STORE_DATA = {
     "name": "القاهرة",
     "price": 50
    }
-  ]
+  ],
+  "tiktokVisible": true
  },
  "products": [
   {
