@@ -107,6 +107,14 @@ window.STORE_DATA = {
    {
     "name": "الفيوم",
     "price": 100
+   },
+   {
+    "name": "المنيا",
+    "price": 100
+   },
+   {
+    "name": "أسيوط",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
