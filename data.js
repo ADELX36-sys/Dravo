@@ -34,7 +34,7 @@ window.STORE_DATA = {
   "shippingRates": [
    {
     "name": "القاهرة",
-    "price": 100
+    "price": 50
    }
   ]
  },
