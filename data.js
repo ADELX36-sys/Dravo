@@ -40,7 +40,9 @@ window.STORE_DATA = {
   "tiktokVisible": true,
   "tiktokUrl": "https://www.tiktok.com",
   "facebookVisible": true,
-  "instagramVisible": true
+  "instagramVisible": true,
+  "facebookUrl": "https://web.telegram.org/k/#@Shazambot",
+  "instagramUrl": "https://web.telegram.org/k/#@Shazambot"
  },
  "products": [
   {
