@@ -63,6 +63,10 @@ window.STORE_DATA = {
    {
     "name": "الغربية",
     "price": 100
+   },
+   {
+    "name": "المنوفية",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
