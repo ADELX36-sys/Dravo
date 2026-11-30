@@ -102,7 +102,7 @@ window.STORE_DATA = {
    },
    {
     "name": "بني سويف",
-    "price": 100
+    "price": 130
    },
    {
     "name": "الفيوم",
@@ -143,8 +143,8 @@ window.STORE_DATA = {
   ],
   "tiktokVisible": true,
   "tiktokUrl": "https://www.tiktok.com",
-  "facebookVisible": true,
-  "instagramVisible": true,
+  "facebookVisible": false,
+  "instagramVisible": false,
   "facebookUrl": "https://web.telegram.org/k/#@Shazambot",
   "instagramUrl": "https://web.telegram.org/k/#@Shazambot",
   "freeShippingThreshold": 0
