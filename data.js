@@ -142,7 +142,8 @@ window.STORE_DATA = {
    "type": "percent",
    "value": 10,
    "maxUses": null,
-   "active": true
+   "active": true,
+   "startsAt": "2026-12-01T12:52:00.000Z"
   }
  ]
 };
