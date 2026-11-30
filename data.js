@@ -143,7 +143,7 @@ window.STORE_DATA = {
    "value": 10,
    "maxUses": null,
    "active": true,
-   "startsAt": "2026-11-30T12:52:00.000Z",
+   "startsAt": "2026-11-30T18:52:00.000Z",
    "endsAt": "2026-12-29T22:00:00.000Z"
   }
  ]
