@@ -106,7 +106,7 @@ window.STORE_DATA = {
    },
    {
     "name": "الفيوم",
-    "price": 100
+    "price": 130
    },
    {
     "name": "المنيا",
