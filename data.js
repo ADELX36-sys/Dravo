@@ -2,7 +2,7 @@ window.STORE_DATA = {
  "settings": {
   "name": "DRAVO",
   "tagline": "ستايل عصري بأسعار تناسبك",
-  "heroTitle": "لبس يلفت الأنظار",
+  "heroTitle": "",
   "heroSub": "تشكيلة جديدة كل أسبوع، والطلب بضغطة واتس",
   "heroImage": "",
   "announcement": "خصومات على تشكيلة مختارة، الدفع عند الاستلام متاح",
