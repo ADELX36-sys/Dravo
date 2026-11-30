@@ -98,7 +98,7 @@ window.STORE_DATA = {
    },
    {
     "name": "جنوب سيناء",
-    "price": 100
+    "price": 150
    },
    {
     "name": "بني سويف",
