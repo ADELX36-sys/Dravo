@@ -110,27 +110,27 @@ window.STORE_DATA = {
    },
    {
     "name": "المنيا",
-    "price": 100
+    "price": 130
    },
    {
     "name": "أسيوط",
-    "price": 100
+    "price": 130
    },
    {
     "name": "سوهاج",
-    "price": 100
+    "price": 130
    },
    {
     "name": "قنا",
-    "price": 100
+    "price": 130
    },
    {
     "name": "الأقصر",
-    "price": 100
+    "price": 130
    },
    {
     "name": "أسوان",
-    "price": 100
+    "price": 130
    },
    {
     "name": "البحر الأحمر",
