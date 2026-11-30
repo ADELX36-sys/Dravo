@@ -81,8 +81,8 @@ window.STORE_DATA = {
     "price": 110
    },
    {
-    "name": "الإسماعيلية",
-    "price": 100
+    "name": "الإسماعيلية11",
+    "price": 1
    },
    {
     "name": "السويس",
