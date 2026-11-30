@@ -91,6 +91,22 @@ window.STORE_DATA = {
    {
     "name": "الشرقية",
     "price": 100
+   },
+   {
+    "name": "شمال سيناء",
+    "price": 100
+   },
+   {
+    "name": "جنوب سيناء",
+    "price": 100
+   },
+   {
+    "name": "بني سويف",
+    "price": 100
+   },
+   {
+    "name": "الفيوم",
+    "price": 100
    }
   ],
   "tiktokVisible": true,
