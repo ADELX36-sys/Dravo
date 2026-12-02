@@ -259,7 +259,7 @@ window.STORE_DATA = {
   {
    "code": "DRAVOMXLD10",
    "type": "fixed",
-   "value": 10,
+   "value": 50,
    "maxUses": null,
    "active": true,
    "startsAt": "2026-11-30T18:00:00.000Z",
