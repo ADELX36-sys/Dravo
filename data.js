@@ -27,10 +27,10 @@ window.STORE_DATA = {
   "globalDiscount": 0,
   "passHash": "96baff3fd482e769d515376825c899daaeed956f297a9966aca06cd7d2c77e0e",
   "aboutTitle": "عن DRAVO",
-  "aboutText": "DRAVO براند ملابس بيقدملك ستايل عصري بأسعار تناسبك.\nبنختار التشكيلة بعناية وبنضيف قطع جديدة باستمرار.\nالطلب سهل: تختار القطعة، وتكلمنا على واتساب، وتدفع بالطريقة اللي تريحك.",
+  "aboutText": "مش مجرد لبس... دي هويتك، وده ستايلك.\nفي DRAVO بنؤمن إن الأناقة مش محتاجة تكون غالية، وإن كل شخص يستحق يعبّر عن نفسه بستايل يميّزه.\nعلشان كده بنقدملك مجموعة مختارة من الملابس العصرية اللي بتجمع بين التصميم المميز، الجودة، والأسعار المناسبة.\nبنحرص دايمًا على تجديد تشكيلتنا وإضافة قطع جديدة تواكب أحدث صيحات الموضة، علشان تلاقي دايمًا اللوك اللي يشبهك.\nليه تختار DRAVO؟\n🔥 ستايل يميّزك: تصميمات عصرية تناسب ذوقك وشخصيتك.\n✨ اختيارات مميزة: تشكيلة متنوعة لكل يوم ولكل مناسبة.\n💰 أسعار تناسبك: أناقة وشياكة من غير ما تدفع أكتر.\n📲 طلب بكل سهولة: اختار القطعة اللي عجبتك واطلبها مباشرة عن طريق واتساب.\nDRAVO — Wear Your Identity.",
   "contactTitle": "تواصل معنا",
   "contactText": "عندك سؤال عن مقاس أو طلب؟ كلمنا على واتساب وهنرد عليك.",
-  "aboutHighlights": "ستايل عصري|أسعار مناسبة|طلب سهل على واتساب",
+  "aboutHighlights": "",
   "shippingRates": [
    {
     "name": "القاهرة",
@@ -147,7 +147,9 @@ window.STORE_DATA = {
   "instagramVisible": false,
   "facebookUrl": "https://web.telegram.org/k/#@Shazambot",
   "instagramUrl": "https://web.telegram.org/k/#@Shazambot",
-  "freeShippingThreshold": 0
+  "freeShippingThreshold": 0,
+  "aboutCta": "اختار ستايلك، وخلّي حضورك يتكلم.",
+  "aboutCopyVersion": 2
  },
  "products": [
   {
@@ -256,7 +258,7 @@ window.STORE_DATA = {
  "discountCodes": [
   {
    "code": "DRAVOMXLD10",
-   "type": "percent",
+   "type": "fixed",
    "value": 10,
    "maxUses": null,
    "active": true,
