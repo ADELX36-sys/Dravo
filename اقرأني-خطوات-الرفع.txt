@@ -1,0 +1,12 @@
+ارفع الـ 7 ملفات دول بس على GitHub (Add file > Upload files)، وعمل Commit:
+common.js
+home.js
+product.js
+cart.js
+style.css
+favorites.html
+favorites.js
+
+ماترفعش data.js ولا admin ولا أي ملف تاني. بياناتك وإعداداتك زي ما هي.
+بعد الرفع استنى دقيقة وافتح الموقع واعمل Ctrl+Shift+R.
+الجديد: قلب المفضلة، قايمة المنتجات المنسدلة، بحث وترتيب، "شفتها قريب"، وصفحة الدفع (الفورم فوق وكود الخصم في الدفع بس).

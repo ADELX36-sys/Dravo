@@ -11,7 +11,7 @@
  function snapshot(){var t=JSON.stringify([X.cart.read(),shipping,code]),h=0;for(var i=0;i<t.length;i++)h=(Math.imul(31,h)+t.charCodeAt(i))|0;return String(h)}
  function handoff(){try{return JSON.parse(sessionStorage.getItem('dravo_handoff')||'null')}catch(e){return null}}
  function coupon(sub){
-  if(!code)return {amount:0};var c=(X.D.discountCodes||[]).find(function(c){return String(c.code).toUpperCase()===code.toUpperCase()});
+  if(!code||!isCheckout)return {amount:0};var c=(X.D.discountCodes||[]).find(function(c){return String(c.code).toUpperCase()===code.toUpperCase()});
   if(!c||!c.active)return {amount:0,error:'الكود غير صحيح أو غير نشط.'};
   if(c.endsAt&&(!Number.isFinite(Date.parse(c.endsAt))||Date.now()>=Date.parse(c.endsAt)))return {amount:0,error:'انتهت صلاحية كود الخصم.'};
   if(c.startsAt&&(!Number.isFinite(Date.parse(c.startsAt))||Date.now()<Date.parse(c.startsAt)))return {amount:0,error:'كود الخصم لم يبدأ بعد. جرّب في موعد بداية صلاحيته.'};
@@ -32,7 +32,7 @@
   $('applyCoupon').onclick=function(){code=$('coupon').value.trim().toUpperCase();localStorage.setItem('dravo_cart_code',code);applyNote=code?'':'اكتب كود الخصم الأول.';error='';render()};
   $('coupon').onkeydown=function(e){if(e.key==='Enter')$('applyCoupon').click()};
   if($('clearCoupon'))$('clearCoupon').onclick=function(){code='';localStorage.removeItem('dravo_cart_code');applyNote='';error='';render()};
-  if(isCheckout){$('checkout').onclick=checkout}else{root.querySelector('.checkout-fields').hidden=true;root.querySelector('.deposit-proof').hidden=true;var final=$('checkout');final.removeAttribute('target');final.classList.remove('wa');final.textContent='إتمام الشراء';final.href=X.href('checkout.html');final.nextElementSibling.textContent='الخطوة التالية: بياناتك وعنوان الشحن، ثم إرسال الطلب كاملًا.';} 
+  if(isCheckout){$('checkout').onclick=checkout}else{root.querySelector('.checkout-fields').hidden=true;['coupon','applyCoupon','clearCoupon'].forEach(function(i){var el=$(i);if(el)el.hidden=true});var cl=root.querySelector('label[for=coupon]');if(cl)cl.hidden=true;var cr=root.querySelector('.coupon-row');if(cr)cr.hidden=true;var cs=root.querySelector('[role=status]');if(cs)cs.hidden=true;var dr=root.querySelector('.totals>div:nth-child(2)');if(dr)dr.hidden=true;root.querySelector('.deposit-proof').hidden=true;var final=$('checkout');final.removeAttribute('target');final.classList.remove('wa');final.textContent='إتمام الشراء';final.href=X.href('checkout.html');final.nextElementSibling.textContent='الخطوة التالية: بياناتك وعنوان الشحن، ثم إرسال الطلب كاملًا.';} 
  }
  function checkout(e){
   var st=state();if(!st.rows.length||st.rows.some(function(x){return x.invalid})){e.preventDefault();error='احذف المنتجات غير المتاحة قبل إكمال الطلب.';render();return}
