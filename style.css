@@ -218,3 +218,58 @@ body[data-page="checkout"] textarea,body[data-page="checkout"] input,body[data-p
 @media(max-width:820px){body[data-page=checkout] .cart-summary{order:1}body[data-page=checkout] .cart-items{order:2}}
 #customerAddress{resize:none;height:96px;min-height:96px;max-height:96px;overflow:auto}
 .fav-btn.inline{align-self:flex-start;width:fit-content}
+.p-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.p-actions .btn{flex:1 1 auto;text-align:center}
+.sg{width:100%;border-collapse:collapse;margin:12px 0}.sg th,.sg td{padding:9px 6px;border-bottom:1px solid #ffffff1a;text-align:center}.sg th{color:var(--accent)}.sg tbody tr:hover{background:#ffffff0d}
+.sg-box{max-width:420px;width:92%}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:16px}
+@media(min-width:760px){.cat-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.cat-card{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid #ffffff14;background:var(--card);color:#fff;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:right}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000000d9,#00000010 60%)}
+.cat-name,.cat-n{position:relative;z-index:1;padding:0 16px}.cat-name{font-size:20px;font-weight:900}.cat-n{font-size:13px;opacity:.8;padding-bottom:14px}
+.cat-all{background:linear-gradient(135deg,var(--primary),var(--accent))}
+.back-cats{margin-bottom:12px}
+@media(hover:hover) and (pointer:fine){.cat-card:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 12px 25px #0005}.cat-card:hover img{transform:scale(1.05)}}
+.cat-card img{transition:transform 250ms ease-out}
+[hidden]{display:none!important}
+.cat-all{grid-column:1/-1;aspect-ratio:auto;min-height:110px;justify-content:center}.cat-all .cat-n{padding-bottom:0}.cat-all::after{display:none}
+
+/* DRAVO theme toggle + light mode */
+.theme-btn{background:none;border:1px solid #ffffff30;color:var(--text);border-radius:10px;padding:7px 9px;cursor:pointer;display:grid;place-items:center;margin-inline-end:10px}
+@media(hover:hover) and (pointer:fine){.theme-btn:hover{transform:translateY(-2px);border-color:var(--accent)}}
+@media(max-width:420px){.theme-btn,.fav-header{margin-inline-end:6px}.bar{padding:12px 10px}}
+html[data-theme=light] .hero p{color:#3b3560}
+html[data-theme=light] header,html[data-theme=light] .card,html[data-theme=light] .theme-btn,html[data-theme=light] .fav-header,html[data-theme=light] .cart-header,html[data-theme=light] .chip,html[data-theme=light] .btn.ghost,html[data-theme=light] .shop-tools input,html[data-theme=light] .shop-tools select,html[data-theme=light] .cat-card,html[data-theme=light] .perk,html[data-theme=light] .pay,html[data-theme=light] .teaser,html[data-theme=light] .cart-item,html[data-theme=light] .cart-summary,html[data-theme=light] .sz,html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{border-color:#1a143330}
+html[data-theme=light] .fav-btn{background:#ffffffe6;color:#1a1433;border-color:#1a143333}
+html[data-theme=light] .fav-btn.on{color:#e11d48;border-color:#e11d48}html[data-theme=light] .fav-btn.on svg{fill:#e11d48}
+html[data-theme=light] .chip.on,html[data-theme=light] .btn:not(.ghost):not(.wa){color:#fff}
+html[data-theme=light] .chip.on{border-color:var(--primary)}
+html[data-theme=light] .nav .ddm a:hover{background:#1a14330f}
+html[data-theme=light] .ddm{border-color:#1a143325;box-shadow:0 14px 30px #1a143340}
+html[data-theme=light] .nav a,html[data-theme=light] .flinks a{color:var(--text)}
+html[data-theme=light] .nav a.on,html[data-theme=light] .nav .ddt.on{color:#b45309}
+html[data-theme=light] .card:hover{box-shadow:0 12px 25px #1a143333}
+html[data-theme=light] .ftr,html[data-theme=light] .copy{border-color:#1a143320}
+html[data-theme=light] .modal{background:#1a143399}
+html[data-theme=light] .sg th{color:#b45309}html[data-theme=light] .sg th,html[data-theme=light] .sg td{border-color:#1a143320}
+html[data-theme=light] .cat-card{color:#fff}
+.order-card{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:16px;margin-bottom:14px}
+.order-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.order-items{list-style:none;margin-bottom:10px}.order-items li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff10}
+.order-total{display:flex;justify-content:space-between;font-weight:800;margin:8px 0}
+.order-actions{display:flex;gap:14px;align-items:center;margin-top:8px}
+@media(hover:hover) and (pointer:fine){.order-card:hover{border-color:var(--primary);transform:translateY(-2px)}}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea,html[data-theme=light] .cart-summary input,html[data-theme=light] .cart-summary textarea,html[data-theme=light] .cart-summary select{background:#fff;color:#1a1433}
+html[data-theme=light] .perk b,html[data-theme=light] .crumb a{color:#b45309}
+html[data-theme=light] .prose,html[data-theme=light] .teaser p{color:#3b3560}
+html[data-theme=light] .order-card,html[data-theme=light] .order-items li{border-color:#1a143325}
+html[data-theme=light] .field-hint,html[data-theme=light] .hint,html[data-theme=light] .cat{color:#5b5578}
+html[data-theme=light] .cart-remove{color:#b91c1c}html[data-theme=light] .cart-error{color:#b91c1c}
+html[data-theme=light] .coupon-success{color:#166534}
+.admin-page .cat-img{margin:10px 0 4px;border:1px dashed #ffffff30;border-radius:12px;padding:0}
+.admin-page .cat-img summary{cursor:pointer;padding:10px 14px;font-weight:700;color:#e6e9f2}
+.admin-page .cat-img-body{padding:6px 14px 14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.admin-page .cat-img-body img{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid #ffffff30}
+.admin-page .cat-img-empty{color:#aeb7cc;font-size:13px}
+.admin-page .cat-img-file{display:inline-block;background:#c53d45;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:14px}
+.admin-page .cat-img-file input{display:none}
