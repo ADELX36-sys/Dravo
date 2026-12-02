@@ -263,7 +263,7 @@ window.STORE_DATA = {
    "maxUses": null,
    "active": true,
    "startsAt": "2026-11-30T18:00:00.000Z",
-   "endsAt": "2026-12-01T22:00:00.000Z"
+   "endsAt": "2026-12-02T22:00:00.000Z"
   }
  ]
 };
