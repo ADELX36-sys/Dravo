@@ -20,7 +20,7 @@ if(localStorage.getItem("dravo_lang_v1")==="ar")return;
 var D=window.STORE_DATA;if(!D||!D.settings)return;var S=D.settings;
 var TR={"تيشيرت Basic اسود":"Basic Black T-shirt","تيشيرت بولو اسود":"Black Polo T-shirt","تيشيرت أوفر سايز أسود":"Black Oversized T-shirt","هودي اسود":"Black Hoodie","بنطلون كارجو اسود":"Black Cargo Pants","جاكيت جينز ازرق":"Blue Denim Jacket",
 "تيشيرت قطن 100%":"100% cotton t-shirt","تيشيرت بولو قطن 100%":"100% cotton polo t-shirt","قطن 100%، قصة واسعة مريحة.":"100% cotton, relaxed oversized fit.","خامة تقيلة وداخل مبطن.":"Heavy fabric with a soft lined interior.","جيوب جانبية وقصة عملية.":"Side cargo pockets and a practical fit.","جينز ثقيل بتصميم كلاسيك.":"Heavyweight denim with a classic design.",
-"تيشيرتات":"T-shirts","هوديز":"Hoodies","بناطيل":"Pants","جاكيتات":"Jackets","شورتات":"Shorts","اكسسوارات":"Accessories",
+"تيشيرتات":"T-shirts","هوديز":"Hoodies","بناطيل":"Pants","جاكيتات":"Jackets","شورتات":"Shorts","اكسسوارات":"Accessories","إكسسوارات":"Accessories","إكسسوار":"Accessory","كاب":"Cap","كابات":"Caps",
 "ستايل عصري بأسعار تنافسية🔥":"Modern style at competitive prices 🔥","خليك مختلف، والباقي مجرد تقليد. 🔥":"Be different, the rest is just imitation. 🔥","تشكيلة جديدة كل أسبوع، والطلب بضغطة زر":"New pieces every week, order with one tap",
 "استمتع بأقوى العروض والخصومات على منتجاتنا بخصومات تصل إلى 50%!":"Enjoy our best offers, with discounts up to 50% off!","الشحن لكل المحافظات، والتفاصيل واتساب":"We ship to all governorates, details on WhatsApp","متاح":"Available",
 "عن DRAVO":"About DRAVO","تواصل معنا":"Contact us","عندك سؤال عن مقاس أو طلب؟ كلمنا على واتساب وهنرد عليك.":"Have a question about a size or an order? Message us on WhatsApp and we will get back to you.","اختار ستايلك، وخلّي حضورك يتكلم.":"Pick your style and let your presence speak.",
@@ -38,7 +38,7 @@ function pick(o,k){var e=o[k+"_en"];if(typeof e==="string"&&e.trim())return e;va
 function lines(o,k){var e=o[k+"_en"];if(typeof e==="string"&&e.trim())return e;var v=o[k];if(typeof v!=="string")return v;return v.split("\n").map(function(l){var t=l.trim();return TR[t]||l}).join("\n")}
 var cmap={};(D.products||[]).forEach(function(p){if(p.category&&p.category_en&&String(p.category_en).trim())cmap[p.category]=String(p.category_en).trim()});
 function cat(c){return cmap[c]||TR[c]||c}
-["tagline","heroTitle","heroSub","announcement","shippingNote","codNote","aboutTitle","aboutCta","contactTitle","contactText"].forEach(function(k){if(S[k]!=null)S[k]=pick(S,k)});
+["tagline","wardrobeSign","heroTitle","heroSub","announcement","shippingNote","codNote","aboutTitle","aboutCta","contactTitle","contactText"].forEach(function(k){if(S[k]!=null)S[k]=pick(S,k)});
 if(S.aboutText!=null)S.aboutText=lines(S,"aboutText");
 if(Array.isArray(S.categories))S.categories=S.categories.map(cat);
 (D.products||[]).forEach(function(p){p._ar=[p.name,p.category,p.desc,p.caption].join(" ");["name","desc","caption"].forEach(function(k){if(p[k]!=null)p[k]=pick(p,k)});if(p.category)p.category=cat(p.category)});

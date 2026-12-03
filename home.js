@@ -43,10 +43,10 @@ var AR=document.documentElement.lang==="ar",CART_I='<svg class="ic" width="18" h
  /* wardrobe rail: pieces hang on a rod; first tap lifts one forward with a detail card */
  function railCard(p){var f=X.final(p),img=p.images&&p.images[0]||X.ph();
   return '<div class="hang" role="button" tabindex="0" aria-label="'+esc(p.name)+'" data-pid="'+esc(p.id)+'">'
-   +'<span class="peg"></span><span class="hgr"><span class="hk"></span><span class="hbar"></span></span>'
+   +'<span class="hglow"></span><span class="peg"></span><span class="hgr"><span class="hk"></span><span class="hbar"></span></span>'
    +'<span class="gm"><span class="gmf"><img class="gf" loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name)+'"><img class="gb" alt="" style="display:none"></span>'+(p.soldOut?'<span class="badge so">'+t('soldOut')+'</span>':'')+'</span>'
    +'<span class="ptag"><span class="pstr"></span><span class="tg"><b>'+f.price+' '+t('cur')+'</b>'+(f.d?'<i>'+offer(f.d)+'</i><s>'+p.price+' '+t('cur')+'</s>':'')+'</span></span>'
-   +'<span class="hname">'+esc(p.name)+'</span>'+(p.caption?'<span class="hcap">'+esc(p.caption)+'</span>':'')+X.low(p)+'</div>'}
+   +'<span class="hname">'+esc(p.name)+'</span>'+(p.caption?'<span class="hcap">'+esc(p.caption)+'</span>':'')+X.low(p)+(p.capImg?'<span class="hcapimg"><img loading="lazy" src="'+esc(p.capImg)+'" alt="'+esc(p.capName||"Cap")+'">'+(p.capPrice?'<b>'+esc(p.capPrice)+' '+t('cur')+'</b>':'')+'</span>':'')+'</div>'}
  var fine=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
  function liftId(g){var l=g.querySelector(".hang.lift");return l?l.dataset.pid:null}
  function unlift(g){g.classList.remove("lifted");var l=g.querySelector(".hang.lift");if(l)l.classList.remove("lift")}
@@ -132,11 +132,19 @@ var AR=document.documentElement.lang==="ar",CART_I='<svg class="ic" width="18" h
    h.style.setProperty("--ty",(x*9).toFixed(2)+"deg");h.style.setProperty("--tx",(-y*7).toFixed(2)+"deg")});
   h.addEventListener("pointerleave",function(){h.style.setProperty("--tx","0deg");h.style.setProperty("--ty","0deg")})})}
  function szs_clear(g){var r=g.querySelector(".st-sizes");if(r)r.classList.remove("req")}
- function render(){var L=D.products.filter(function(p){return (cur==t("all")||p.category==cur)&&(!qs||(String(p._ar||"")+" "+String(p.name)+" "+String(p.category)+" "+String(p.desc||"")).toLowerCase().indexOf(qs)>=0)});
-  if(sortBy)L=L.slice().sort(function(a,b){var fa=X.final(a),fb=X.final(b);return sortBy=="lo"?fa.price-fb.price:sortBy=="hi"?fb.price-fa.price:fb.d-fa.d});
-  var g=$("grid");
-  if(!L.length){g.className="grid";g.innerHTML='<div class="empty" style="grid-column:1/-1">'+t('emptyCat')+'</div>';return}
-  g.className="rails";g.innerHTML='<div class="rail-in"><span class="rcap"></span>'+L.map(railCard).join("")+'<span class="rcap b"></span></div>'+stageEl();tilt(g);dragScroll(g);railCut(g)}
+ var isAcc=function(p){return /^\s*(إكسسوار|اكسسوار|كاب|accessor|caps?\b)/i.test(String(p.category||""))};
+ function fillRail(g,L){g.className="rails";g.innerHTML='<div class="rail-in"><span class="rcap"></span>'+L.map(railCard).join("")+'<span class="rcap b"></span></div>'+stageEl();tilt(g);dragScroll(g);railCut(g)}
+ function render(){var all=cur==t("all");var M=D.products.filter(function(p){return (all||p.category==cur)&&(!qs||(String(p._ar||"")+" "+String(p.name)+" "+String(p.category)+" "+String(p.desc||"")).toLowerCase().indexOf(qs)>=0)});
+  var A=[];if(all){A=M.filter(isAcc);M=M.filter(function(p){return !isAcc(p)})}
+  var srt=function(L){return sortBy?L.slice().sort(function(a,b){var fa=X.final(a),fb=X.final(b);return sortBy=="lo"?fa.price-fb.price:sortBy=="hi"?fb.price-fa.price:fb.d-fa.d}):L};
+  M=srt(M);A=srt(A);
+  var g=$("grid"),sec=document.getElementById("acc-sec"),wt=document.getElementById("wd-top");
+  if(!sec){sec=document.createElement("section");sec.id="acc-sec";sec.innerHTML='<h2 class="acc-h"></h2><div class="acc-rails"></div>';g.parentNode.insertBefore(sec,g.nextSibling)}
+  if(A.length){sec.style.display="";sec.querySelector(".acc-h").textContent=(t("all")=="All"?"Accessories":"إكسسوارات");var ag=sec.querySelector(".acc-rails");fillRail(ag,A)}else{sec.style.display="none"}
+  if(!M.length){if(wt)wt.style.display="none";if(A.length){g.className="";g.innerHTML="";return}g.className="grid";g.innerHTML='<div class="empty" style="grid-column:1/-1">'+t('emptyCat')+'</div>';return}
+  if(wt)wt.style.display="";
+  fillRail(g,M);wdTop(g)}
+ function wdTop(g){var pr=g.parentNode;if(!pr)return;var e=document.getElementById("wd-top");if(!e){e=document.createElement("div");e.id="wd-top";e.setAttribute("aria-hidden","true");pr.insertBefore(e,g)}var tx=((typeof S!=="undefined"&&S.wardrobeSign)||"DRAVO");e.innerHTML='<div class="wd-in"><span class="wd-sign"></span></div><div class="wd-board"></div>';e.querySelector(".wd-sign").textContent=tx}
  function railCut(g){g.querySelectorAll('.hang .gf').forEach(function(im){var s=im.getAttribute('src');if(!s||s.indexOf('data:image/svg')===0)return;
   cutout(s,function(u){if(u&&u!==s){im.src=u;var box=im.closest('.gm');if(box)box.classList.add('cut')}})})}
  /* drag the rail sideways with the mouse (touch scrolls natively); a drag must not lift a piece */
@@ -157,3 +165,18 @@ var AR=document.documentElement.lang==="ar",CART_I='<svg class="ic" width="18" h
  $("shipn").closest('.pay').appendChild(contact);
  $("cpi").onclick=function(){X.cp(S.instapay,this)};$("cpv").onclick=function(){X.cp(S.vodafone,this)};
 })();
+
+/* rail-11 wardrobe (mobile) */
+(function(){var st=document.createElement("style");st.textContent="@media(max-width:700px){.rails{background:linear-gradient(90deg,#6b4023,#8a5a32 40%,#6b4023);padding:0 10px;border-radius:4px;box-shadow:0 14px 30px #00000040;margin:6px 0;position:relative}.rail-in{display:grid!important;grid-template-columns:1fr;gap:0!important;padding:0!important;background:linear-gradient(#f6eddc,#eadfca);box-shadow:inset 8px 0 12px #5a3a1c44,inset -8px 0 12px #5a3a1c44;overflow:hidden;align-items:stretch}.rail-in .hang{width:100%!important;margin:0!important;padding:22px 96px 38px 80px!important;transform:none;box-sizing:border-box}.rail-in .hang::before{inset-inline:0!important;top:8px!important;height:9px;border-radius:0;background:linear-gradient(180deg,#b9bed2,#6b7089 55%,#3d4157);box-shadow:0 3px 5px #0006,inset 0 1px 0 #fff8}.rail-in .hang::after{content:\"\";display:block!important;position:absolute;bottom:0;left:0;right:0;top:auto;width:auto;height:18px;border-radius:0;filter:none;opacity:1;transform:none;inset-inline:0;background:linear-gradient(#c28a52,#9a6a3a 40%,#6a4222 85%,#4a2c14);box-shadow:0 6px 10px #0000004d,inset 0 1px 0 #fff5}.rail-in .hang .ptag{inset-inline-end:6px!important;top:30px;zoom:.72}}";document.head.appendChild(st)})();
+
+/* rail-13 warm glow + cap */
+(function(){var st=document.createElement("style");st.textContent=".hglow{position:absolute;left:50%;top:22%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffc873f0 0,#ffdca0aa 34%,#ffe7bf33 52%,transparent 68%);pointer-events:none;z-index:0;filter:blur(6px)}.hang.has-cap,.hang:has(.hcapimg){margin-inline-end:0}.hcapimg{position:absolute;inset-inline-end:-30px;bottom:34px;width:68px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3;pointer-events:none}.hcapimg img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px #00000066)}.hcapimg b{font-size:11px;font-weight:800;color:#141414;background:#fff;border-radius:999px;padding:2px 8px;box-shadow:0 2px 6px #00000033;white-space:nowrap}@media(min-width:701px){.rails .hang{margin-inline-end:26px}.rails .hang:has(.hcapimg){margin-inline-end:58px}}@media(max-width:700px){.rails{background:linear-gradient(90deg,#6b4023,#8a5a32 40%,#6b4023)}.rail-in{background:#e9d9c4}.rail-in .hang{background:linear-gradient(180deg,#ffcf8fcc 0,#ffe3b866 14%,#ffe3b81a 34%,transparent 52%)}.rail-in .hang::before{box-shadow:0 8px 18px #ffb45699,0 3px 5px #0006,inset 0 1px 0 #fff8}.rail-in .hang .hglow{width:115%;top:14%}.rail-in .hcapimg{inset-inline-end:10px;bottom:26px;width:62px}}";document.head.appendChild(st)})();
+
+/* rail-13 top shelf sign */
+(function(){var st=document.createElement("style");st.textContent="#wd-top{position:relative;margin:6px auto 0;max-width:420px}#wd-top .wd-in{display:flex;justify-content:center;align-items:flex-end;height:74px;padding:0 10px;background:radial-gradient(60% 90% at 50% 100%,#ffd89bcc,#e9d9c4 70%)}#wd-top .wd-sign{font-weight:900;font-style:italic;letter-spacing:.04em;font-size:22px;line-height:1;color:#fff;background:#141414;border:2px solid #3b3b3b;border-radius:6px;padding:11px 26px;margin-bottom:-1px;box-shadow:0 0 22px #ffb45688,0 6px 10px #0006;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}#wd-top .wd-board{height:18px;background:linear-gradient(#c28a52,#9a6a3a 40%,#6a4222 85%,#4a2c14);box-shadow:0 6px 10px #0000004d,inset 0 1px 0 #fff5}@media(min-width:701px){#wd-top{max-width:none;margin:10px 0 0}#wd-top .wd-in{background:radial-gradient(40% 120% at 50% 100%,#ffd89bcc,transparent 75%);height:86px}#wd-top .wd-board{height:14px;border-radius:3px}}@media(max-width:700px){#wd-top{max-width:none;margin:6px 0 0;padding:0 10px;background:linear-gradient(90deg,#6b4023,#8a5a32 40%,#6b4023);border-radius:4px 4px 0 0}#wd-top .wd-in{box-shadow:inset 8px 0 12px #5a3a1c44,inset -8px 0 12px #5a3a1c44}#wd-top+.rails{margin-top:0!important}}";document.head.appendChild(st)})();
+
+/* rail-14 cap shadow */
+(function(){var st=document.createElement("style");st.textContent=".hcapimg{isolation:isolate}.hcapimg img{filter:drop-shadow(0 5px 5px #0000005c) drop-shadow(0 1px 1px #00000040)}.hcapimg::before{content:\"\";position:absolute;left:50%;bottom:20px;width:82%;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,#0000006e,transparent 70%);filter:blur(3px);z-index:-1}";document.head.appendChild(st)})();
+
+/* rail-14 separate accessories section */
+(function(){var st=document.createElement("style");st.textContent=".acc-h{margin:34px 0 12px;font-size:22px;font-weight:900;text-align:center;letter-spacing:.02em}#acc-sec{margin-top:10px;padding-top:6px;border-top:2px dashed #00000022}";document.head.appendChild(st)})();
