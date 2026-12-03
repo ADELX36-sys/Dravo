@@ -3,10 +3,10 @@
  $("txt").textContent=t("contactBlurb");
  var wab=$("wab");wab.textContent=t("msgUs");
  wab.href=X.wa("السلام عليكم، عايز أستفسر عن منتجات "+X.NAME);
- $("cod").textContent=S.codNote||t("available");
+ $("cod").textContent=(S.codNote&&S.codNote!=="متاح")?S.codNote:t("available");
  $("pi").textContent=S.instapay;$("pv").textContent=S.vodafone;
  var qr=$("qr");if(qr)qr.src=S.instapayQr||"qr-instapay.jpg";
  $("cpi").onclick=function(){X.cp(S.instapay,this)};
  $("cpv").onclick=function(){X.cp(S.vodafone,this)};
- $("shipn").textContent=S.shippingNote;
+ $("shipn").textContent=(X.lang==="ar"||S.shippingNote!=="الشحن لكل المحافظات، والتفاصيل واتساب")?S.shippingNote:"All governorates, details on WhatsApp";
 })();
