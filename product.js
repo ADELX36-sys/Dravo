@@ -29,3 +29,8 @@
   var w=t.closest&&t.closest("[data-w]");if(w&&p.sizes&&p.sizes.length&&!size&&$("sizes")){e.preventDefault();need()}
  },true);
 })();
+
+/* rail-18 */
+(function(){var s=document.createElement("style");s.textContent=".btn.nosz{opacity:.42;filter:grayscale(.6);box-shadow:none}.btn{transition:opacity .25s,filter .25s}.sizes .sz{padding:8px 14px;min-height:40px}";document.head.appendChild(s);
+function sync(){var pr=window.DRAVO&&0;var has=document.getElementById("sizes");var on=document.querySelector(".sz.on");document.querySelectorAll("[data-pay],[data-cart-add]").forEach(function(b){b.classList.toggle("nosz",!!(has&&!on))})}
+document.addEventListener("click",function(){setTimeout(sync,0)});setTimeout(sync,0);setTimeout(sync,400)})();

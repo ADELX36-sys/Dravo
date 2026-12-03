@@ -1,17 +1,17 @@
 /* Defaults merged into settings only where the store data leaves a field empty. */
 window.DRAVO_DEFAULTS=window.DRAVO_DEFAULTS||{};
-/* DRAVO palette: warm off-white + black + vermilion. Applied in memory only while the saved store colors are still the five old factory colors (never touches data.js, never overrides colors he picked). */
+/* DRAVO palette: warm off-white + black + electric blue. Applied in memory only while the saved store colors are still the five old factory colors (never touches data.js, never overrides colors he picked). */
 (function(){try{var S=window.STORE_DATA&&window.STORE_DATA.settings;if(!S)return;
-var OLD={primary:"#7c3aed",accent:"#f59e0b",bg:"#0f0b1e",card:"#1a1433",text:"#f5f3ff"},NEW={primary:"#111111",accent:"#e8410c",bg:"#f5f0e8",card:"#ffffff",text:"#141414"};
+var OLD={primary:"#7c3aed",accent:"#f59e0b",bg:"#0f0b1e",card:"#1a1433",text:"#f5f3ff"},NEW={primary:"#111111",accent:"#1f5cff",bg:"#f5f0e8",card:"#ffffff",text:"#141414"};
 var same=Object.keys(OLD).every(function(k){return String(S[k]||"").toLowerCase()===OLD[k]});
-if(same)Object.assign(S,NEW);
+if(same)Object.assign(S,NEW);else if(String(S.accent).toLowerCase()==="#e8410c"&&String(S.bg).toLowerCase()===NEW.bg)S.accent=NEW.accent;
 var LIGHTP=String(S.bg).toLowerCase()===NEW.bg;
 window.DRAVO_PALETTE=NEW;
 var st=document.createElement("style");st.textContent=".ann{background:var(--accent);color:var(--accent-ink,#fff)}";if(LIGHTP)st.textContent+=":root{--muted:#6b6256}.hero p,.teaser p,.prose{color:#4a4338}.section-intro{color:#6b6256}.chip.on{color:#fff}.fav-btn{background:#ffffffe6;color:#141414;border-color:#00000033}.fav-btn.on{color:#ff3b5c}header,.card,.perk,.teaser,.nav,.order-card,.oc,.list-item{border-color:#0000001c!important}input,textarea,select{border-color:#00000033}";document.head.appendChild(st)}catch(e){}})();
 
 /* Site-wide safety: hide a missing Instapay QR image instead of showing a broken icon; add a favicon. */
 (function(){try{document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&(i.classList.contains("qr")||i.id==="qr")&&!i.dataset.gone){i.dataset.gone="1";i.style.display="none"}},true);
-if(!document.querySelector('link[rel~="icon"]')){var l=document.createElement("link");l.rel="icon";l.href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#111'/><text x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='#e8410c' font-family='Arial,sans-serif'>D</text></svg>");document.head.appendChild(l)}}catch(e){}})();
+if(!document.querySelector('link[rel~="icon"]')){var l=document.createElement("link");l.rel="icon";l.href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#111'/><text x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='#1f5cff' font-family='Arial,sans-serif'>D</text></svg>");document.head.appendChild(l)}}catch(e){}})();
 
 /* English texts for store content. Runs only for visitors in English (never in the admin). Order: his own English field (*_en) wins, then the built-in translation of his current texts, then the Arabic original. data.js is never changed. */
 (function(){try{
@@ -44,3 +44,6 @@ if(Array.isArray(S.categories))S.categories=S.categories.map(cat);
 (D.products||[]).forEach(function(p){p._ar=[p.name,p.category,p.desc,p.caption].join(" ");["name","desc","caption"].forEach(function(k){if(p[k]!=null)p[k]=pick(p,k)});if(p.category)p.category=cat(p.category)});
 var st2=document.createElement("style");st2.textContent=".st-name,.st-cap,.st-desc,.pinfo h1,.pinfo p,.info h3,.info p,.card h3,.hname,.hcap{unicode-bidi:plaintext}.st-name,.st-cap,.st-desc,.pinfo h1,.pinfo p{text-align:start}";document.head.appendChild(st2);
 }catch(e){}})();
+
+/* rail-19: no red anywhere, blue instead */
+(function(){var s=document.createElement('style');s.textContent='.btn.danger,.badge.so,.thumbs button,.fav-header span{background:#0b2a7a!important;color:#fff!important}.fav-btn.on,.st-fav .fav-btn.inline.on,.fav-btn:hover{color:#1f5cff!important;border-color:#1f5cff!important}.fav-btn.on svg{fill:#1f5cff!important}.hint,.cart-remove,.cart-error,.sz-hint{color:#8fb0ff!important}html[data-theme=light] .cart-remove,html[data-theme=light] .cart-error,html[data-theme=light] .hint,html[data-theme=light] .sz-hint{color:#1d4ed8!important}.st-sizes.req [data-sz]{border-color:#1f5cff!important}.st-sizes.req{outline-color:#1f5cff!important}.low-stock{background:#1f5cff22!important;color:#4a7dff!important;border-color:#1f5cff55!important}html[data-theme=light] .low-stock{color:#1d4ed8!important;background:#1f5cff1a!important}.tg i,.st-badge .htt i{color:#1f5cff!important}.admin-page .chip.on{background:#1f5cff28!important;color:#dbe6ff!important;box-shadow:inset -3px 0 #1f5cff!important}#lerr{color:#6f9bff!important}';document.head.appendChild(s)})();
