@@ -121,19 +121,42 @@ function pProducts(v){
   if(edit){var p=edit;
     v.innerHTML='<div class="panel"><h2>'+(p._new?"منتج جديد":"تعديل منتج")+'</h2>'+inp("اسم المنتج","name",p)+inp("القسم (مثال: تيشيرتات)","category",p)+
     '<div class="two"><div>'+inp("السعر (جنيه)","price",p,"number")+'</div><div>'+inp("خصم %","discount",p,"number")+'</div></div>'+
-    inp("المقاسات (افصل بفاصلة: M,L,XL)","sizesTxt",p)+'<label>الكمية المتاحة (اختياري)</label><input type="number" min="0" id="stk" placeholder="سيبها فاضية لو مش عايز تعرض كمية" value="'+(p.stock===undefined||p.stock===null||p.stock===""?"":esc(p.stock))+'"><small class="stock-hint">الرقم ده بيظهر للعميل "باقي X قطعة" تحت السعر. سيبه فاضي لو مش عايز يظهر حاجة.</small>'+'<label>الوصف</label><textarea data-k="desc" rows="3">'+esc(p.desc)+'</textarea>'+
+    inp("المقاسات (افصل بفاصلة: M,L,XL)","sizesTxt",p)+'<label>الكمية المتاحة (اختياري)</label><input type="number" min="0" id="stk" placeholder="سيبها فاضية لو مش عايز تعرض كمية" value="'+(p.stock===undefined||p.stock===null||p.stock===""?"":esc(p.stock))+'"><small class="stock-hint">الرقم ده بيظهر للعميل "باقي X قطعة" تحت السعر. سيبه فاضي لو مش عايز يظهر حاجة.</small>'+'<label>الوصف</label><textarea data-k="desc" rows="3">'+esc(p.desc)+'</textarea>'+'<label>نص يظهر تحت القطعة (اختياري)</label><input data-k="caption" maxlength="60" placeholder="مثال: قطن 100% · قصّة أوفر سايز" value="'+esc(p.caption||"")+'"><small class="field-hint">سطر قصير يظهر تحت اسم القطعة لما العميل يقف عليها بالماوس أو يدوس عليها. سيبه فاضي لو مش عايزه.</small>'+
     '<label><input type="checkbox" id="so" style="width:auto" '+(p.soldOut?"checked":"")+'> المنتج خلص</label>'+
     '<label>الصور (ارفع من الموبايل أو الصق لينك)</label><input type="file" id="files" accept="image/*" multiple><input id="url" placeholder="لينك صورة" style="margin-top:6px">'+
     '<div class="thumbs">'+p.images.map(function(s,i){return '<div><img src="'+esc(s)+'"><button data-rm="'+i+'">x</button></div>'}).join("")+'</div>'+
+    '<details class="cv-fold"><summary>ألوان القطعة وصورة الضهر (اختياري)</summary>'+
+    '<small class="field-hint">دي بتظهر لما العميل يدوس على القطعة في الشماعة: يقدر يلفها بين الوش والضهر ويغير لونها من علامات الألوان. لو القطعة ملهاش ضهر ولا ألوان، سيب الجزء ده فاضي وهتفضل ظاهرة زي ما هي.</small>'+
+    '<label>صورة الضهر (للون الأساسي)</label><input type="file" id="bk" accept="image/*"><div id="bkth" class="thumbs"></div>'+
+    '<label style="margin-top:12px">ألوان تانية للقطعة</label><div id="clrs"></div><button class="btn ghost sm" id="addclr" type="button" style="margin-top:8px">+ أضف لون</button></details>'+'<details class="cv-fold"><summary>زوايا القطعة (تأثير 3D - اختياري)</summary>'+'<small class="field-hint">ارفع من 2 لـ 6 صور للقطعة من زوايا مختلفة (وش، نص جنب، جنب، ضهر). في اللمسة الكبيرة، العميل يقدر يسحب القطعة بصباعه أو بالماوس وهي بتلف بين الزوايا. لو مرفعتش زوايا، هيشتغل الوش والضهر لو موجودين زي ما هما.</small>'+'<input type="file" id="angs" accept="image/*" multiple><div id="angth" class="thumbs"></div></details>'+
     '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="ok">حفظ</button><button class="btn ghost" id="no">إلغاء</button></div></div>';
     v.querySelectorAll("[data-k]").forEach(function(el){el.onchange=function(){p[el.dataset.k]=el.type=="number"?+el.value:el.value}});
     $("so").onchange=function(){p.soldOut=this.checked};$("stk").onchange=function(){var t=String(this.value).trim();if(t==="")delete p.stock;else{var n=Math.max(0,Math.floor(Number(t)));if(isFinite(n))p.stock=n}};
     $("url").onchange=function(){if(this.value.trim()){p.images.push(this.value.trim());pProducts(v);decorate(v)}};
     $("files").onchange=async function(){for(var f of this.files)p.images.push(await shrink(f,900,.78));pProducts(v);decorate(v)};
     v.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){p.images.splice(+b.dataset.rm,1);pProducts(v);decorate(v)}});
+    function drawBk(){$("bkth").innerHTML=p.back?'<div><img src="'+esc(p.back)+'"><button data-rmbk>x</button></div>':"";var bb=$("bkth").querySelector("[data-rmbk]");if(bb)bb.onclick=function(){delete p.back;drawBk()}}
+    $("bk").onchange=async function(){if(this.files[0]){p.back=await shrink(this.files[0],900,.78);drawBk()}this.value=""};
+    function drawClrs(){if(p.colors&&!p.colors.length)delete p.colors;
+     $("clrs").innerHTML=(p.colors||[]).map(function(c,i){
+      return '<div class="cv-row"><div class="cv-head"><input type="color" data-csw="'+i+'" value="'+esc(c.swatch||"#000000")+'" title="علامة اللون"><input data-cn="'+i+'" placeholder="اسم اللون (مثال: أبيض)" value="'+esc(c.name||"")+'"><button class="btn danger sm" data-crm="'+i+'" type="button">حذف</button></div>'+
+      '<div class="cv-imgs"><div class="cv-img"><span>صورة الوش</span>'+(c.front?'<img src="'+esc(c.front)+'">':'')+'<label class="btn ghost sm">ارفع وش<input type="file" accept="image/*" data-cf="'+i+'" hidden></label>'+(c.front?'<button class="btn ghost sm" data-cfx="'+i+'" type="button">شيل</button>':'')+'</div>'+
+      '<div class="cv-img"><span>صورة الضهر (اختياري)</span>'+(c.back?'<img src="'+esc(c.back)+'">':'')+'<label class="btn ghost sm">ارفع ضهر<input type="file" accept="image/*" data-cb="'+i+'" hidden></label>'+(c.back?'<button class="btn ghost sm" data-cbx="'+i+'" type="button">شيل</button>':'')+'</div></div></div>'}).join("")||'<small class="field-hint">مفيش ألوان مضافة. دوس "+ أضف لون" لو للقطعة لون تاني.</small>';
+     $("clrs").querySelectorAll("[data-csw]").forEach(function(el){el.onchange=function(){p.colors[+el.dataset.csw].swatch=el.value}});
+     $("clrs").querySelectorAll("[data-cn]").forEach(function(el){el.onchange=function(){p.colors[+el.dataset.cn].name=el.value}});
+     $("clrs").querySelectorAll("[data-crm]").forEach(function(el){el.onclick=function(){p.colors.splice(+el.dataset.crm,1);drawClrs()}});
+     $("clrs").querySelectorAll("[data-cf]").forEach(function(el){el.onchange=async function(){if(el.files[0]){p.colors[+el.dataset.cf].front=await shrink(el.files[0],900,.78);drawClrs()}}});
+     $("clrs").querySelectorAll("[data-cb]").forEach(function(el){el.onchange=async function(){if(el.files[0]){p.colors[+el.dataset.cb].back=await shrink(el.files[0],900,.78);drawClrs()}}});
+     $("clrs").querySelectorAll("[data-cfx]").forEach(function(el){el.onclick=function(){delete p.colors[+el.dataset.cfx].front;drawClrs()}});
+     $("clrs").querySelectorAll("[data-cbx]").forEach(function(el){el.onclick=function(){delete p.colors[+el.dataset.cbx].back;drawClrs()}})}
+    $("addclr").onclick=function(){p.colors=p.colors||[];p.colors.push({name:"",swatch:"#000000"});drawClrs()};
+    function drawAng(){$("angth").innerHTML=(p.angles||[]).map(function(src,i){return '<div><img src="'+esc(src)+'"><button data-rmang="'+i+'">x</button></div>'}).join("")||'<small class="field-hint">مفيش زوايا مضافة.</small>';$("angth").querySelectorAll("[data-rmang]").forEach(function(b){b.onclick=function(){p.angles.splice(+b.dataset.rmang,1);if(!p.angles.length)delete p.angles;drawAng()}})}
+    $("angs").onchange=async function(){p.angles=p.angles||[];for(var f of this.files){if(p.angles.length>=6)break;p.angles.push(await shrink(f,900,.78))}drawAng();this.value=""};
+    drawBk();drawClrs();drawAng();
     $("no").onclick=function(){edit=null;pProducts(v);decorate(v)};
     $("ok").onclick=function(){if(!p.name){alert("اكتب اسم المنتج");return}
       p.sizes=(p.sizesTxt||"").split(/[,،]/).map(function(s){return s.trim()}).filter(Boolean);delete p.sizesTxt;
+      if(p.colors){p.colors=p.colors.filter(function(c){return c&&(c.name||c.front||c.back)});if(!p.colors.length)delete p.colors}
       if(p._new){delete p._new;D.products.unshift(p)}else{var i=D.products.findIndex(function(x){return x.id==p.id});D.products[i]=p}
       save();edit=null;pProducts(v);decorate(v)};
     return}

@@ -1,14 +1,10 @@
-window.DRAVO_DEFAULTS = {
-  freeShippingThreshold:0,
-  shippingRates: "القاهرة|الجيزة|الإسكندرية|الدقهلية|البحر الأحمر|البحيرة|الفيوم|الغربية|الإسماعيلية|المنوفية|المنيا|القليوبية|الوادي الجديد|السويس|أسوان|أسيوط|بني سويف|بورسعيد|دمياط|الشرقية|جنوب سيناء|كفر الشيخ|مطروح|الأقصر|قنا|شمال سيناء|سوهاج".split("|").map(function(n){return {name:n,price:n==="القاهرة"||n==="الجيزة"?70:100}}),
-  tiktokUrl: "", tiktokVisible: false,
-  instagramUrl: "", instagramVisible: false,
-  facebookUrl: "", facebookVisible: false,
-  aboutTitle: "عن DRAVO",
-  aboutText: "DRAVO براند ملابس بيقدملك ستايل عصري بأسعار تناسبك.\nبنختار التشكيلة بعناية وبنضيف قطع جديدة باستمرار.\nالطلب سهل: تختار القطعة، وتكلمنا على واتساب، وتدفع بالطريقة اللي تريحك.",
-  contactTitle: "تواصل معنا",
-  contactText: "عندك سؤال عن مقاس أو طلب؟ كلمنا على واتساب وهنرد عليك.",
-  aboutHighlights: "ستايل عصري|أسعار مناسبة|طلب سهل على واتساب"
-};
-
-window.DRAVO_ABOUT_V2 = {"aboutTitle": "عن DRAVO", "aboutText": "مش مجرد لبس... دي هويتك، وده ستايلك.\nفي DRAVO بنؤمن إن الأناقة مش محتاجة تكون غالية، وإن كل شخص يستحق يعبّر عن نفسه بستايل يميّزه.\nعلشان كده بنقدملك مجموعة مختارة من الملابس العصرية اللي بتجمع بين التصميم المميز، الجودة، والأسعار المناسبة.\nبنحرص دايمًا على تجديد تشكيلتنا وإضافة قطع جديدة تواكب أحدث صيحات الموضة، علشان تلاقي دايمًا اللوك اللي يشبهك.\nليه تختار DRAVO؟\n🔥 ستايل يميّزك: تصميمات عصرية تناسب ذوقك وشخصيتك.\n✨ اختيارات مميزة: تشكيلة متنوعة لكل يوم ولكل مناسبة.\n💰 أسعار تناسبك: أناقة وشياكة من غير ما تدفع أكتر.\n📲 طلب بكل سهولة: اختار القطعة اللي عجبتك واطلبها مباشرة عن طريق واتساب.\nDRAVO — Wear Your Identity.", "aboutHighlights": "", "aboutCta": "اختار ستايلك، وخلّي حضورك يتكلم.", "aboutCopyVersion": 2};
+/* Defaults merged into settings only where the store data leaves a field empty. */
+window.DRAVO_DEFAULTS=window.DRAVO_DEFAULTS||{};
+/* DRAVO palette: warm off-white + black + vermilion. Applied in memory only while the saved store colors are still the five old factory colors (never touches data.js, never overrides colors he picked). */
+(function(){try{var S=window.STORE_DATA&&window.STORE_DATA.settings;if(!S)return;
+var OLD={primary:"#7c3aed",accent:"#f59e0b",bg:"#0f0b1e",card:"#1a1433",text:"#f5f3ff"},NEW={primary:"#111111",accent:"#e8410c",bg:"#f5f0e8",card:"#ffffff",text:"#141414"};
+var same=Object.keys(OLD).every(function(k){return String(S[k]||"").toLowerCase()===OLD[k]});
+if(same)Object.assign(S,NEW);
+var LIGHTP=String(S.bg).toLowerCase()===NEW.bg;
+window.DRAVO_PALETTE=NEW;
+var st=document.createElement("style");st.textContent=".ann{background:var(--accent);color:var(--accent-ink,#fff)}";if(LIGHTP)st.textContent+=":root{--muted:#6b6256}.hero p,.teaser p,.prose{color:#4a4338}.section-intro{color:#6b6256}.chip.on{color:#fff}.fav-btn{background:#ffffffe6;color:#141414;border-color:#00000033}.fav-btn.on{color:#ff3b5c}header,.card,.perk,.teaser,.nav,.order-card,.oc,.list-item{border-color:#0000001c!important}input,textarea,select{border-color:#00000033}";document.head.appendChild(st)}catch(e){}})();

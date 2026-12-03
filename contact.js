@@ -1,7 +1,12 @@
-(function(){var X=DRAVO,S=X.S,$=X.$;
- $("t").textContent=S.contactTitle;$("txt").textContent=S.contactText;
- $("wab").href=X.wa("السلام عليكم، عايز أستفسر عن منتجات "+X.NAME);
- $("cod").textContent=S.codNote||"متاح";$("pi").textContent=S.instapay;$("pv").textContent=S.vodafone;$("shipn").textContent=S.shippingNote;
- $("qr").src=S.instapayQr||"qr-instapay.jpg";
- $("cpi").onclick=function(){X.cp(S.instapay,this)};$("cpv").onclick=function(){X.cp(S.vodafone,this)};
+(function(){var X=DRAVO,S=X.S,$=X.$,esc=X.esc,t=X.t;
+ $("t").textContent=t("navContact");
+ $("txt").textContent=t("contactBlurb");
+ var wab=$("wab");wab.textContent=t("msgUs");
+ wab.href=X.wa("السلام عليكم، عايز أستفسر عن منتجات "+X.NAME);
+ $("cod").textContent=S.codNote||t("available");
+ $("pi").textContent=S.instapay;$("pv").textContent=S.vodafone;
+ var qr=$("qr");if(qr)qr.src=S.instapayQr||"qr-instapay.jpg";
+ $("cpi").onclick=function(){X.cp(S.instapay,this)};
+ $("cpv").onclick=function(){X.cp(S.vodafone,this)};
+ $("shipn").textContent=S.shippingNote;
 })();

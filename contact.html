@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><script>try{if(localStorage.getItem("dravo_lang_v1")!=="ar"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DRAVO</title><link rel="stylesheet" href="style.css"></head>
 <body data-page="contact" data-title="تواصل معنا"><div id="hdr"></div>
-<main class="wrap narrow"><h1 class="sec" id="t"></h1><p class="prose" id="txt"></p><a class="btn wa big" id="wab" target="_blank" rel="noopener">راسلنا على واتساب</a>
-<div class="pay"><h2>الدفع</h2>
-<div class="row"><span>الدفع عند الاستلام</span><span id="cod"></span></div>
-<div class="row"><span>Instapay</span><code id="pi"></code><button class="btn ghost sm" id="cpi">نسخ</button></div>
+<main class="wrap narrow"><h1 class="sec" id="t"></h1><p class="prose" id="txt"></p><a class="btn wa big" id="wab" target="_blank" rel="noopener" data-i18n="msgUs">Message us on WhatsApp</a>
+<div class="pay"><h2 data-i18n="paymentH">Payment</h2>
+<div class="row"><span data-i18n="cod">Cash on delivery</span><span id="cod"></span></div>
+<div class="row"><span>Instapay</span><code id="pi"></code><button class="btn ghost sm" id="cpi" data-i18n="copy">Copy</button></div>
 <img class="qr" id="qr" alt="Instapay QR" style="max-width:220px;border-radius:12px;background:#fff;margin:14px auto;display:block">
-<div class="row"><span>فودافون كاش</span><code id="pv"></code><button class="btn ghost sm" id="cpv">نسخ</button></div></div>
-<div class="pay"><h2>الشحن</h2><p id="shipn"></p></div></main>
+<div class="row"><span data-i18n="vodafone">Vodafone Cash</span><code id="pv"></code><button class="btn ghost sm" id="cpv" data-i18n="copy">Copy</button></div></div>
+<div class="pay"><h2 data-i18n="shippingH">Shipping</h2><p id="shipn"></p></div></main>
 <div id="ftr" class="ftr"></div>
 <script src="data.js"></script><script src="defaults.js"></script><script src="common.js"></script><script src="contact.js"></script></body></html>
